@@ -1,0 +1,36 @@
+import streamlit as st
+
+# Tatanggalin natin yung sidebar at padding para malinis tignan
+st.set_page_config(page_title="CSELE2", layout="centered")
+
+# CSS para maging kamukha nung sa screenshot mo yung button at layout
+st.markdown("""
+    <style>
+    .stButton>button {
+        width: 100px;
+        border-radius: 10px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+# Malaking Title (Kapareho nung nasa screenshot mo)
+st.title("CSELE2")
+
+# Text input field
+song = st.text_input("Enter a song", placeholder="e.g. Maher Zain - Insha Allah")
+
+# Submit button sa baba
+if st.button("submit"):
+    if song:
+        with st.spinner('Finding lyrics...'):
+            # Example logic para sa Nasheeds
+            if "maher" in song.lower():
+                st.markdown("### *Insha Allah* - Maher Zain")
+                st.info("Everytime you feel like you cannot go on... Insha Allah, you'll find your way!")
+            elif "humood" in song.lower():
+                st.markdown("### *Kun Anta* - Humood")
+                st.info("Li-ojariyahom, qalladto dhahira ma fehim...")
+            else:
+                st.write(f"Searching for lyrics of: *{song}*")
+    else:
+        st.warning("Please enter a song title first.")
